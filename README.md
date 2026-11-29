@@ -54,15 +54,33 @@ These sources support the methods rather than establish the best settings for
 this dataset. The chosen depth and class weights follow from the recorded
 cross-validation results; the minimum leaf size of 20 was fixed, not optimised.
 
-## Setup
+## Milestone 4 assistance declaration
 
-Requires **Python 3.13** and **uv**.
+The following resources explain how notebook 07 evaluates the selected decision
+tree on the held-out test set and analyses missed purchases.
+
+- [scikit-learn: Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html) - calculating accuracy and purchase-class precision, recall and F1.
+- [scikit-learn: ConfusionMatrixDisplay](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html) - plotting counts for actual and predicted purchase outcomes.
+- [pandas: DataFrame.groupby](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) - grouping actual purchases by zero or positive `PageValues` to compare missed-purchase rates.
+
+## Run the notebooks
+
+With **Python 3.13** and **uv** installed, run these commands from the project
+folder containing `pyproject.toml`:
 
 ```bash
-uv sync
+uv sync --locked
+uv run jupyter lab
 ```
 
-The dataset is included at `data/raw/online_shoppers_intention.csv`. See [dataset documentation](data/README.md).
+In JupyterLab, open the `notebooks/` folder. Run the notebooks in numerical
+order from **01** through **07**. For each notebook, choose **Run → Run All Cells**
+and wait for it to finish before opening the next one.
+
+- **01** audits the included dataset at `data/raw/online_shoppers_intention.csv`. See the [dataset documentation](data/README.md).
+- **02** regenerates `data/processed/train.csv` and `data/processed/test.csv` from the raw data. Later notebooks read these files.
+- **03–06** run the baseline, train logistic regression and decision trees, and compare their cross-validation results.
+- **07** evaluates the selected decision tree on the held-out test set.
 
 ## Package a milestone
 
@@ -81,6 +99,3 @@ It excludes packaging scripts, contributor documentation, Git history,
 virtual environments, IDE files, caches, local `.env` files, and ZIP archives.
 If runtime files are added elsewhere,
 update the inclusion lists in `scripts/package_project.py`.
-
-After extracting, run `uv sync` to install dependencies, then
-`uv run jupyter lab` to open the notebooks.
